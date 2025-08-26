@@ -44,7 +44,6 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
-import org.bukkit.entity.AbstractWindCharge;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Creeper;
 import org.bukkit.entity.EnderCrystal;
@@ -322,7 +321,7 @@ public class WorldGuardEntityListener extends AbstractListener {
                             event.setCancelled(true);
                             return;
                         }
-                    } else if (fireball instanceof AbstractWindCharge) {
+                    } else if (fireball instanceof WindCharge) {
                         if (wcfg.blockWindChargeExplosions) {
                             event.setCancelled(true);
                             return;
@@ -494,7 +493,7 @@ public class WorldGuardEntityListener extends AbstractListener {
                     event.blockList().clear();
                     return;
                 }
-            } else if (ent instanceof AbstractWindCharge) {
+            } else if (ent instanceof WindCharge) {
                 if (wcfg.blockWindChargeExplosions) {
                     event.setCancelled(true);
                     return;
@@ -603,13 +602,13 @@ public class WorldGuardEntityListener extends AbstractListener {
                 event.setCancelled(true);
                 return;
             }
-        } else if (event.getEntityType() == EntityType.TNT
-                || event.getEntityType() == EntityType.TNT_MINECART) {
+        } else if (event.getEntityType() == EntityType.PRIMED_TNT
+                || event.getEntityType() == EntityType.MINECART_TNT) {
             if (wcfg.blockTNTExplosions) {
                 event.setCancelled(true);
                 return;
             }
-        } else if (event.getEntity() instanceof AbstractWindCharge) {
+        } else if (event.getEntity() instanceof WindCharge) {
             if (wcfg.blockWindChargeExplosions) {
                 event.setCancelled(true);
                 return;

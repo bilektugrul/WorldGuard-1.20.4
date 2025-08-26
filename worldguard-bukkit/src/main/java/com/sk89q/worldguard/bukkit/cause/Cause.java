@@ -330,7 +330,7 @@ public final class Cause {
                     }
                 } else if (o instanceof Creeper c) {
                     indirect = true;
-                    addAll(c.getTarget(), c.getIgniter());
+                    addAll(c.getTarget());
                 } else if (o instanceof Creature c) {
                     indirect = true;
                     addAll(c.getTarget());

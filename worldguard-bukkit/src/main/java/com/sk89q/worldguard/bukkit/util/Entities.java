@@ -25,7 +25,6 @@ import org.bukkit.entity.Allay;
 import org.bukkit.entity.Ambient;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Arrow;
-import org.bukkit.entity.BreezeWindCharge;
 import org.bukkit.entity.Creature;
 import org.bukkit.entity.Creeper;
 import org.bukkit.entity.EnderCrystal;
@@ -123,10 +122,7 @@ public final class Entities {
      */
     public static boolean isBoat(EntityType type) {
         return switch (type) {
-            case OAK_BOAT, DARK_OAK_BOAT, SPRUCE_BOAT, ACACIA_BOAT, CHERRY_BOAT, JUNGLE_BOAT, MANGROVE_BOAT,
-                 BIRCH_BOAT, PALE_OAK_BOAT, BAMBOO_RAFT, OAK_CHEST_BOAT, DARK_OAK_CHEST_BOAT, SPRUCE_CHEST_BOAT,
-                 ACACIA_CHEST_BOAT, CHERRY_CHEST_BOAT, JUNGLE_CHEST_BOAT, MANGROVE_CHEST_BOAT, BIRCH_CHEST_BOAT,
-                 PALE_OAK_CHEST_BOAT, BAMBOO_CHEST_RAFT -> true;
+            case EntityType.BOAT -> true;
             default -> false;
         };
     }
@@ -139,8 +135,8 @@ public final class Entities {
      */
     public static boolean isMinecart(EntityType type) {
         return switch(type) {
-            case MINECART, CHEST_MINECART, COMMAND_BLOCK_MINECART, FURNACE_MINECART,
-                 HOPPER_MINECART, SPAWNER_MINECART, TNT_MINECART -> true;
+            case MINECART, MINECART_CHEST, MINECART_COMMAND, MINECART_FURNACE,
+                 MINECART_HOPPER, MINECART_MOB_SPAWNER, MINECART_TNT -> true;
             default -> false;
         };
     }
@@ -265,7 +261,6 @@ public final class Entities {
      */
     public static @Nonnull StateFlag getExplosionFlag(Entity entity) {
         return switch (entity) {
-            case BreezeWindCharge breezeWindCharge -> Flags.BREEZE_WIND_CHARGE;
             case WindCharge windCharge -> Flags.WIND_CHARGE_BURST;
             case Firework firework -> Flags.FIREWORK_DAMAGE;
             case Fireball fireball -> Flags.GHAST_FIREBALL;

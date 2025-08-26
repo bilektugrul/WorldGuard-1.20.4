@@ -393,7 +393,7 @@ public class WorldGuardPlayerListener extends AbstractListener {
                         return;
                     }
                 }
-            } else if (event.getCause() == TeleportCause.CONSUMABLE_EFFECT) {
+            } else if (event.getCause() == TeleportCause.CHORUS_FRUIT) {
                 if (!WorldGuard.getInstance().getPlatform().getSessionManager().hasBypass(localPlayer, localPlayer.getWorld())) {
                     boolean cancel = false;
                     String message = null;
